@@ -55,6 +55,7 @@ jobs:
           pip --version
           node --version
           git --version
+          git log -1 --format='Plugin revision: %H %s'
 
       - name: Clone mocasin
         env:
@@ -72,6 +73,8 @@ jobs:
             echo "Branch ${MOCASIN_BRANCH} not found in mocasin. Falling back to master."
             git clone -b master "$MOCASIN_URL" /tmp/mocasin
           fi
+
+          git -C /tmp/mocasin log -1 --format='Mocasin revision: %H %s'
 
       - name: Build wheels
         run: |
