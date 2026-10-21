@@ -78,7 +78,7 @@ jobs:
 
       - name: Build wheels
         run: |
-          python -m pip wheel -w wheels /tmp/mocasin ".[dev]"
+          python -m pip wheel --no-binary=pynauty -w wheels /tmp/mocasin ".[dev]"
 
       - name: Install plugin from wheels
         run: |
